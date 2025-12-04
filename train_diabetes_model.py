@@ -27,6 +27,11 @@ def load_and_preprocess_data(filepath):
     if dup_count > 0:
         print(f"Removing {dup_count} duplicate rows...")
         df = df.drop_duplicates()
+
+    # Remove 'Other' gender
+    if 'Other' in df['gender'].values:
+        print("Removing rows with gender 'Other'...")
+        df = df[df['gender'] != 'Other']
     
     # Encoders dictionary to save later
     encoders = {}
